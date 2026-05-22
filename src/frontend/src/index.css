@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+    /* Patriotic Indian Government Portal: Deep Navy + Saffron/Orange */
+    --background: 0.97 0.005 240;
+    --foreground: 0.15 0.02 240;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.02 240;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.02 240;
+    /* Primary: Deep Navy Blue */
+    --primary: 0.28 0.08 245;
+    --primary-foreground: 0.97 0 0;
+    /* Secondary: Saffron/Orange */
+    --secondary: 0.7 0.19 55;
+    --secondary-foreground: 0.12 0.02 240;
+    --muted: 0.93 0.01 240;
+    --muted-foreground: 0.5 0.02 240;
+    /* Accent: Vibrant Saffron */
+    --accent: 0.72 0.2 48;
+    --accent-foreground: 1 0 0;
+    --destructive: 0.52 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.85 0.02 240;
+    --input: 0.85 0.02 240;
+    --ring: 0.55 0.15 245;
+
+    /* Status colors */
+    --status-new: 0.52 0.18 145;
+    --status-new-bg: 0.92 0.06 145;
+    --status-active: 0.45 0.15 245;
+    --status-active-bg: 0.9 0.05 245;
+    --status-closed: 0.52 0.05 240;
+    --status-closed-bg: 0.88 0.01 240;
+
+    /* Nav colors */
+    --nav-bg: 0.23 0.075 245;
+    --nav-hover: 0.3 0.09 245;
+    --nav-active: 0.68 0.18 52;
+
+    --chart-1: 0.65 0.2 45;
+    --chart-2: 0.55 0.18 35;
+    --chart-3: 0.45 0.15 245;
+    --chart-4: 0.52 0.18 145;
+    --chart-5: 0.6 0.1 50;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 35s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Government portal table styles */
+.gov-table th {
+  background-color: oklch(var(--nav-bg));
+  color: oklch(var(--primary-foreground));
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.625rem 0.75rem;
+}
+
+.gov-table td {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  border-bottom: 1px solid oklch(var(--border));
+  vertical-align: middle;
+}
+
+.gov-table tr:hover td {
+  background-color: oklch(0.95 0.01 245);
+}
+
+.gov-table tr:nth-child(even) td {
+  background-color: oklch(0.975 0.005 240);
+}
+
+/* Header gradient */
+.header-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.22 0.08 248) 0%,
+    oklch(0.18 0.09 250) 50%,
+    oklch(0.25 0.07 243) 100%
+  );
+}
+
+/* Ticker bar */
+.ticker-bar {
+  background: linear-gradient(
+    90deg,
+    oklch(0.62 0.2 38) 0%,
+    oklch(0.68 0.19 52) 100%
+  );
+}
+
+/* Tab strip */
+.tab-strip {
+  background: oklch(var(--nav-bg));
+}
+
+/* Stats strip */
+.stats-strip {
+  background: linear-gradient(
+    90deg,
+    oklch(0.26 0.08 246) 0%,
+    oklch(0.22 0.09 248) 100%
+  );
+}
